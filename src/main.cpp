@@ -93,12 +93,107 @@ void initialize() {
 // AUTON
 // -------------------------------
 void autonomous() {
+    // Test autonomous routine - tests all major functions
+    
+    pros::lcd::set_text(0, "AUTON TEST START");
+    
+    // ===============================
+    // TEST 1: Intake Test
+    // ===============================
+    pros::lcd::set_text(1, "Test 1: Intake");
+    motorIntake.move(INTAKE_POWER);
+    pros::delay(1000); // Run intake for 1 second
+    motorIntake.move(0);
+    pros::delay(500);
+    
+    // ===============================
+    // TEST 2: Forward Drive
+    // ===============================
+    pros::lcd::set_text(1, "Test 2: Forward");
+    drivetrain.move(DRIVE_POWER);
+    pros::delay(2000); // Drive forward for 2 seconds
+    drivetrain.move(0);
+    pros::delay(500);
+    
+    // ===============================
+    // TEST 3: Backward Drive
+    // ===============================
+    pros::lcd::set_text(1, "Test 3: Backward");
+    drivetrain.move(-DRIVE_POWER);
+    pros::delay(2000); // Drive backward for 2 seconds
+    drivetrain.move(0);
+    pros::delay(500);
+    
+    // ===============================
+    // TEST 4: Turn Left
+    // ===============================
+    pros::lcd::set_text(1, "Test 4: Turn Left");
+    left_motors.move(-DRIVE_POWER);
+    right_motors.move(DRIVE_POWER);
+    pros::delay(1000); // Turn left for 1 second
+    drivetrain.move(0);
+    pros::delay(500);
+    
+    // ===============================
+    // TEST 5: Turn Right
+    // ===============================
+    pros::lcd::set_text(1, "Test 5: Turn Right");
+    left_motors.move(DRIVE_POWER);
+    right_motors.move(-DRIVE_POWER);
+    pros::delay(1000); // Turn right for 1 second
+    drivetrain.move(0);
+    pros::delay(500);
+    
+    // ===============================
+    // TEST 6: Pneumatics Test
+    // ===============================
+    pros::lcd::set_text(1, "Test 6: Pneumatics");
+    tube_piston.set_value(true); // Extend
+    pros::delay(1000);
+    tube_piston.set_value(false); // Retract
+    pros::delay(1000);
+    
+    // ===============================
+    // TEST 7: Wing Test
+    // ===============================
+    pros::lcd::set_text(1, "Test 7: Wing");
+    wing.move(MAX_POWER); // Forward
+    pros::delay(1000);
+    wing.move(0);
+    pros::delay(500);
+    wing.move(-MAX_POWER); // Backward
+    pros::delay(1000);
+    wing.move(0);
+    pros::delay(500);
+    
+    // ===============================
+    // TEST 8: Arm Test
+    // ===============================
+    pros::lcd::set_text(1, "Test 8: Arm");
+    motorArm.move(ARM_UP_POWER); // Up
+    pros::delay(1000);
+    motorArm.move(0);
+    pros::delay(500);
+    motorArm.move(ARM_DOWN_POWER); // Down
+    pros::delay(1000);
+    motorArm.move(0);
+    pros::delay(500);
+    
+    // ===============================
+    // TEST 9: Combined Action
+    // ===============================
+    pros::lcd::set_text(1, "Test 9: Combined");
     motorIntake.move(INTAKE_POWER);
     drivetrain.move(DRIVE_POWER);
     pros::delay(1500);
-
-    drivetrain.move(0);
-    motorIntake.move(0);
+    stopAllMotors();
+    
+    // ===============================
+    // FINISH
+    // ===============================
+    pros::lcd::set_text(0, "AUTON TEST COMPLETE");
+    pros::lcd::set_text(1, "All tests finished");
+    stopAllMotors();
 }
 
 
